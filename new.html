@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naqibullah Ahmadzai | Info Portal</title>
+    <style>
+        :root { --gold: #ffcc00; --dark: #050a14; --emerald: #064e3b; --card-bg: #112240; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: var(--dark); color: white; scroll-behavior: smooth; }
+
+        /* Navbar */
+        .navbar { background: rgba(6, 78, 59, 0.95); backdrop-filter: blur(10px); padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid var(--gold); }
+        .logo { font-weight: bold; font-size: 18px; color: var(--gold); }
+        .dropbtn { background: var(--gold); color: #000; padding: 8px 15px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .dropdown-content { display: none; position: absolute; background: white; min-width: 100px; border-radius: 10px; z-index: 10; box-shadow: 0 10px 25px rgba(0,0,0,0.5); margin-top: 5px; }
+        .dropdown-content button { color: #333; padding: 10px; width: 100%; border: none; background: none; cursor: pointer; font-weight: bold; text-align: center; }
+        .show { display: block; }
+
+        /* Hero */
+        .hero { background: white; color: #050a14; margin: 20px auto; padding: 40px 20px; width: 85%; border-radius: 25px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.4); border-top: 5px solid var(--gold); }
+        .hero h1 { font-size: 1.8rem; color: var(--emerald); }
+
+        /* Cards Grid */
+        .main-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; padding: 20px 5%; }
+        .card { background: var(--card-bg); padding: 20px; border-radius: 15px; text-align: center; border: 1px solid #1e293b; transition: 0.3s; cursor: pointer; text-decoration: none; color: inherit; }
+        .card:hover { border-color: var(--gold); transform: translateY(-5px); background: #1a2d4d; }
+        .card h3 { color: var(--gold); margin-bottom: 10px; font-size: 1rem; }
+
+        /* Info Sections */
+        .info-section { display: none; padding: 60px 10%; background: #0a192f; min-height: 300px; border-top: 1px solid var(--gold); animation: fadeIn 0.5s; }
+        .info-section h2 { color: var(--gold); border-bottom: 2px solid var(--emerald); padding-bottom: 10px; }
+        .info-section p { line-height: 1.8; color: #cbd5e1; font-size: 17px; }
+        @keyframes fadeIn { from {opacity:0} to {opacity:1} }
+
+        /* Footer */
+        .footer { background: #020617; padding: 40px 20px; text-align: center; border-top: 2px solid var(--emerald); margin-top: 50px; }
+        .s-btn { text-decoration: none; padding: 10px 20px; border-radius: 50px; color: white; font-size: 12px; font-weight: bold; margin: 5px; display: inline-block; }
+        .tk { background: #000; border: 1px solid #ff0050; }
+        .tg { background: #0088cc; }
+        .owner { font-size: 24px; color: var(--gold); font-weight: bold; display: block; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="dropdown">
+        <button onclick="toggleMenu()" class="dropbtn" id="langBtn">Language 🌐</button>
+        <div id="myDropdown" class="dropdown-content">
+            <button onclick="changeLang('ps')">پښتو</button>
+            <button onclick="changeLang('dr')">دری</button>
+            <button onclick="changeLang('en')">English</button>
+        </div>
+    </div>
+    <div class="logo" id="logo">افغانستان او اسلام</div>
+</div>
+
+<div class="hero">
+    <h1 id="title">د خدمت مرکز</h1>
+    <p id="desc">د معلوماتو لپاره لاندې په یو کارت کلیک وکړئ:</p>
+</div>
+
+<div class="main-content">
+    <div class="card" onclick="showInfo('islam')"><h3 id="c1t">اسلامي لارښوونې</h3></div>
+    <div class="card" onclick="showInfo('culture')"><h3 id="c2t">افغاني کلتور</h3></div>
+    <div class="card" onclick="showInfo('skills')"><h3 id="c3t">زده کړې</h3></div>
+    <div class="card" onclick="showInfo('library')"><h3 id="c4t">کتابتون</h3></div>
+</div>
+
+<div id="islam" class="info-section">
+    <h2 id="s1t">اسلامي لارښوونې</h2>
+    <p id="s1p">دلته به د قرآن کریم، نبوي احادیثو او شرعي مسایلو په اړه پوره معلومات لیکل کیږي. اسلام زموږ د ژوند بشپړ لارښود دی.</p>
+    <button onclick="hideAll()" style="background:var(--gold); border:none; padding:10px; cursor:pointer; border-radius:5px;">بېرته پورته ↑</button>
+</div>
+
+<div id="culture" class="info-section">
+    <h2 id="s2t">افغاني کلتور</h2>
+    <p id="s2p">افغانستان یو پنځه زره کلن تاریخ لري. زموږ کلتور په مېلمه پالنه، غیرت او اسلامي ارزښتونو ولاړ دی.</p>
+    <button onclick="hideAll()" style="background:var(--gold); border:none; padding:10px; cursor:pointer; border-radius:5px;">بېرته پورته ↑</button>
+</div>
+
+<div id="skills" class="info-section">
+    <h2 id="s3t">زده کړې او مهارت</h2>
+    <p id="s3p">په دې برخه کې به تاسو د کمپیوټر، انټرنیټ او عصري علومو په اړه ګټور معلومات ترلاسه کړئ.</p>
+    <button onclick="hideAll()" style="background:var(--gold); border:none; padding:10px; cursor:pointer; border-radius:5px;">بېرته پورته ↑</button>
+</div>
+
+<div id="library" class="info-section">
+    <h2 id="s4t">کتابتون</h2>
+    <p id="s4p">د بېلابېلو کتابونو پي ډي ایف (PDF) فایلونه به دلته د ډاونلوډ لپاره اېښودل کیږي.</p>
+    <button onclick="hideAll()" style="background:var(--gold); border:none; padding:10px; cursor:pointer; border-radius:5px;">بېرته پورته ↑</button>
+</div>
+
+<div class="footer">
+    <div class="social-btns">
+        <a href="https://www.tiktok.com/@mr_topak1" target="_blank" class="s-btn tk">TikTok</a>
+        <a href="https://t.me/TOPAK1v" target="_blank" class="s-btn tg">Telegram</a>
+    </div>
+    <span class="owner">Naqibullah Ahmadzai</span>
+</div>
+
+<script>
+    function toggleMenu() { document.getElementById("myDropdown").classList.toggle("show"); }
+
+    function showInfo(sectionId) {
+        hideAll();
+        const section = document.getElementById(sectionId);
+        section.style.display = "block";
+        section.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideAll() {
+        const sections = document.querySelectorAll('.info-section');
+        sections.forEach(s => s.style.display = "none");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeLang(lang) {
+        const h = document.getElementById('mainHtml'), l = document.getElementById('logo'), t = document.getElementById('title');
+        // Titles and Text
+        if (lang === 'ps') {
+            h.dir = "rtl"; l.innerText = "افغانستان او اسلام"; t.innerText = "د خدمت مرکز";
+            document.getElementById('c1t').innerText = "اسلامي لارښوونې";
+            document.getElementById('s1t').innerText = "اسلامي معلومات";
+            document.getElementById('s1p').innerText = "اسلام زموږ د ژوند بشپړ لارښود دی.";
+        } else if (lang === 'en') {
+            h.dir = "ltr"; l.innerText = "Afg & Islam"; t.innerText = "Service Center";
+            document.getElementById('c1t').innerText = "Islamic Guidance";
+            document.getElementById('s1t').innerText = "Islamic Info";
+            document.getElementById('s1p').innerText = "Islam is a complete code of life.";
+        }
+        document.getElementById("myDropdown").classList.remove("show");
+    }
+
+    window.onclick = function(e) { if (!e.target.matches('.dropbtn')) { document.getElementById("myDropdown").classList.remove("show"); } }
+</script>
+
+</body>
+</html>
